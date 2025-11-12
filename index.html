@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CANAMEX SCHOLARSHIPS</title>
+  <style>
+    :root{--red:#d62828;--white:#ffffff;--green:#2fa84f}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial, sans-serif}
+    /* Background graduates image (replace 'graduates.jpg' with your real image) */
+    body{
+      background-image: url('graduates.jpg');
+      background-size: cover;
+      background-position: center;
+      position:relative;
+      color:#111;
+    }
+    /* dark overlay to make text readable */
+    .overlay{
+      position:fixed;inset:0;background:linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.75));backdrop-filter: blur(0.3px);
+    }
+    .container{max-width:1100px;margin:24px auto;padding:20px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .flag-canada{width:56px;height:36px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,0.15);background:linear-gradient(90deg,var(--red) 0 40%, var(--white) 40% 60%, var(--red) 60% 100%);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--white)}
+    .title{font-size:20px;font-weight:700;color:#111}
+
+    /* Waving green flag on top-right */
+    .top-right{position:fixed;top:16px;right:16px;display:flex;align-items:center;gap:8px;z-index:50}
+    .wave-flag{width:44px;height:28px;display:inline-block;overflow:hidden}
+    .wave-flag svg{width:100%;height:100%;transform-origin:center;animation:wave 1.2s infinite ease-in-out}
+    @keyframes wave{0%{transform:rotate(0deg)}25%{transform:rotate(-6deg)}50%{transform:rotate(0deg)}75%{transform:rotate(6deg)}100%{transform:rotate(0deg)}}
+    .small-ond{font-size:12px;background:#00000011;padding:6px 8px;border-radius:6px}
+
+    /* blinking tag */
+    .notice{background:var(--red);color:var(--white);padding:8px 12px;border-radius:6px;font-weight:700;animation:blink 1.2s infinite;box-shadow:0 3px 10px rgba(0,0,0,0.15)}
+    @keyframes blink{0%{opacity:1}50%{opacity:0.35}100%{opacity:1}}
+
+    nav{display:flex;gap:12px;align-items:center}
+    .tabs button{background:transparent;border:none;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+    .tabs button.active{background:var(--red);color:var(--white)}
+
+    main.card{background:rgba(255,255,255,0.9);border-radius:12px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,0.08)}
+
+    .hero{display:flex;flex-direction:column;gap:16px;margin-bottom:16px}
+    .hero h1{margin:0;font-size:28px;color:var(--red)}
+    .hero p{margin:0;color:#333}
+
+    /* simple grid for tab content */
+    .tab-content{margin-top:12px}
+
+    /* sponsors list */
+    .sponsors-list{list-style:none;padding:0;margin:0}
+    .sponsors-list li{padding:12px;border-bottom:1px dashed #eee;display:flex;justify-content:space-between}
+
+    footer{margin-top:18px;font-size:14px;color:#444}
+
+    /* modals */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:60}
+    .modal{background:var(--white);padding:18px;border-radius:10px;max-width:520px;width:94%;box-shadow:0 10px 40px rgba(0,0,0,0.2)}
+    .modal h3{margin-top:0}
+    .form-row{display:flex;gap:8px}
+    .form-row .col{flex:1}
+    form input, form select{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;margin-bottom:10px}
+    .btn{background:var(--red);color:var(--white);padding:10px 14px;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+    .btn.secondary{background:#eee;color:#222}
+
+    .small-note{font-size:13px;color:#666}
+
+    /* responsive */
+    @media (max-width:720px){.brand .title{font-size:16px}.hero h1{font-size:22px}}
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="top-right">
+    <div class="wave-flag" title="Waving green flag (support)">
+      <!-- simple green flag SVG -->
+      <svg viewBox="0 0 64 48" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <rect width="64" height="48" fill="none"/>
+        <path d="M6 40v-32c0-1 1-2 2-2 8 0 16 0 24 0 8 0 16 6 24 6v22c-8 0-16 6-24 6-8 0-16 0-24 0-1 0-2-1-2-2z" fill="#2fa84f"/>
+      </svg>
+    </div>
+    <div class="small-ond">OND</div>
+    <div class="notice" aria-live="polite">2142 scholarships left</div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="flag-canada">CA</div>
+        <div>
+          <div class="title">CANAMEX SCHOLARSHIPS</div>
+          <div style="font-size:12px;color:#666">Founded by Floem Nakano — Supporting bright African students</div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="students">Students</button>
+          <button class="tab-btn" data-tab="sponsors">Sponsors</button>
+          <button class="tab-btn" data-tab="about">About Us</button>
+          <button class="tab-btn" data-tab="contact">Contact</button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="card">
+      <section class="hero">
+        <h1>Opportunity to study in the US & Canada — Fully Funded</h1>
+        <p>CANAMEX Scholarships helps talented students from Africa access education in North America. No fees required to apply.</p>
+      </section>
+
+      <section class="tab-content" id="tab-students">
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn" id="open-register">Register</button>
+          <button class="btn" id="open-login">Log In</button>
+          <button class="btn" id="open-check">Check Status</button>
+        </div>
+      </section>
+
+      <section class="tab-content" id="tab-sponsors" style="display:none">
+        <h3>Our Supporters</h3>
+        <ul class="sponsors-list">
+          <li><div>Erick John Ombati</div><div>Founder</div></li>
+          <li><div>Aisha Mary Kiplagat</div><div>Manager</div></li>
+          <li><div>John Peter Mwangi</div><div>CEO</div></li>
+          <li><div>Grace Anne Otieno</div><div>Director</div></li>
+          <li><div>Michael James Kimani</div><div>Trustee</div></li>
+        </ul>
+        <p style="margin-top:12px;font-weight:700">Support the foundation through Mpesa - 0108458813</p>
+      </section>
+
+      <section class="tab-content" id="tab-about" style="display:none">
+        <h3>About CANAMEX Scholarships</h3>
+        <p>CANAMEX is a free and fair scholarship programme founded to support bright African students to study in the United States and Canada. No payment is required to be eligible — the application process is free and transparent.</p>
+      </section>
+
+      <section class="tab-content" id="tab-contact" style="display:none">
+        <h3>Contact Us</h3>
+        <p><a href="http://www.canamexcanada.github/" target="_blank" rel="noopener">www.canamexcanada.github/</a></p>
+        <p>Phone: +254108458813</p>
+        <p>Email: <a href="mailto:canamexscholarship.canada@gmail.com">canamexscholarship.canada@gmail.com</a></p>
+      </section>
+
+      <footer>
+        <div class="small-note">Note: This page is a sample interactive prototype. Replace the background image file named <code>graduates.jpg</code> with a real photo of graduates for the full effect.</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" id="modal">
+      <!-- dynamic content injected by JS -->
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', e => {
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      const tab = e.currentTarget.dataset.tab;
+      ['students','sponsors','about','contact'].forEach(t=>{
+        document.getElementById('tab-'+t).style.display = (t===tab)?'block':'none';
+      });
+    }));
+
+    // Modal utilities
+    const backdrop = document.getElementById('modal-backdrop');
+    const modal = document.getElementById('modal');
+    function openModal(html){ modal.innerHTML = html; backdrop.style.display = 'flex'; }
+    function closeModal(){ backdrop.style.display = 'none'; modal.innerHTML=''; }
+    backdrop.addEventListener('click', (e)=>{ if(e.target===backdrop) closeModal(); });
+
+    // Register
+    document.getElementById('open-register').addEventListener('click', ()=>{
+      openModal(`
+        <h3>Student Registration</h3>
+        <form id="reg-form">
+          <input name="name" placeholder="Full name (required)" required />
+          <input name="country" placeholder="Country of residence (required)" required />
+          <input name="education" placeholder="Highest level of education (required)" required />
+          <input name="grade" placeholder="Grade attained (required)" required />
+          <input name="year" placeholder="Year of completion (required)" required />
+          <input name="dob" type="date" placeholder="Date of birth (required)" required />
+          <input name="idnum" placeholder="ID number / Birth certificate number (required)" required />
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn">Submit</button>
+          </div>
+        </form>
+      `);
+
+      const form = document.getElementById('reg-form');
+      form.addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        // simple validation
+        const data = new FormData(form);
+        for(const [k,v] of data.entries()){
+          if(!v.trim()){ alert('All fields are compulsory'); return; }
+        }
+        // show success message
+        modal.innerHTML = `<h3>Application received successfully</h3><p>Thank you for applying. We will contact you if you are shortlisted.</p><div style=\"display:flex;justify-content:flex-end\"><button class=\"btn\" onclick=\"closeModal()\">Close</button></div>`;
+      });
+    });
+
+    // Login
+    document.getElementById('open-login').addEventListener('click', ()=>{
+      openModal(`
+        <h3>Student Log In</h3>
+        <form id="login-form">
+          <input name="ref" placeholder="Registration number" required />
+          <input name="pass" type="password" placeholder="Password" required />
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn">Log In</button>
+          </div>
+        </form>
+      `);
+      const form = document.getElementById('login-form');
+      form.addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        // as requested always show credentials mismatch
+        alert('Credentials mismatch');
+      });
+    });
+
+    // Check status
+    document.getElementById('open-check').addEventListener('click', ()=>{
+      openModal(`
+        <h3>Check Application Status</h3>
+        <form id="status-form">
+          <input name="ref" placeholder="Registration reference number" required />
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn">Check</button>
+          </div>
+        </form>
+      `);
+      const form = document.getElementById('status-form');
+      form.addEventListener('submit', (ev)=>{
+        ev.preventDefault();
+        alert('Application underway please try again later');
+      });
+    });
+
+    // small accessibility: close modal with Escape
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+  </script>
+</body>
+</html>
